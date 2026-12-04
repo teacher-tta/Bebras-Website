@@ -3,49 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Practice Lab | Bebras & IJIO</title>
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Practice Lab | Bebras &amp; IJIO</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <main id="login-screen" class="login-screen">
-    <section class="login-card">
+    <section class="login-card" aria-labelledby="login-title">
       <div class="brand-mark">PL</div>
       <p class="eyebrow">BE BRAVE. THINK CLEARLY.</p>
-      <h1>Welcome to Practice Lab</h1>
+      <h1 id="login-title">Welcome to Practice Lab</h1>
       <p class="muted">A place to sharpen your competition thinking.</p>
 
       <form id="login-form" class="login-form">
-        <label for="student-name">Your name</label>
-        <input id="student-name" type="text" placeholder="Enter your name"
-               autocomplete="name" required maxlength="40">
+        <label for="student-name">Username</label>
+        <input id="student-name" name="username" type="text"
+          placeholder="Enter your username" autocomplete="username"
+          required maxlength="30">
 
-        <label for="site-password">Class password</label>
-        <input id="site-password" type="password"
-               placeholder="Enter the class password" required>
+        <label for="site-password">Password</label>
+        <input id="site-password" name="password" type="password"
+          placeholder="Enter your 8-character password"
+          autocomplete="current-password" required maxlength="8">
 
         <p id="login-error" class="error-message" role="alert"></p>
         <button class="button button-primary button-full" type="submit">
-          Enter the practice room
+          Enter the practice room →
         </button>
       </form>
 
-      <p class="login-note">Your practice history is saved on this device.</p>
+      <p class="login-note">Your progress is saved to the class records.</p>
     </section>
   </main>
 
   <div id="app" class="app-shell" hidden>
     <aside class="sidebar">
-      <a class="brand" href="#">
+      <a class="brand" href="#home" aria-label="Practice Lab home">
         <span class="brand-mark small">PL</span>
         <span>Practice<span class="brand-light">Lab</span></span>
       </a>
 
       <div class="sidebar-label">YOUR SPACE</div>
+
       <nav class="main-nav" aria-label="Main navigation">
-        <button class="nav-link active" data-view="home">⌂ &nbsp; Overview</button>
-        <button class="nav-link" data-view="papers">▤ &nbsp; Practice papers</button>
-        <button class="nav-link" data-view="records">◷ &nbsp; My progress</button>
+        <button class="nav-link active" data-view="home">
+          <span class="nav-icon">⌂</span> Overview
+        </button>
+        <button class="nav-link" data-view="papers">
+          <span class="nav-icon">▤</span> Practice papers
+        </button>
+        <button class="nav-link" data-view="records">
+          <span class="nav-icon">◷</span> My progress
+        </button>
       </nav>
 
       <div class="sidebar-bottom">
@@ -67,7 +77,8 @@
           <strong id="current-breadcrumb">Overview</strong>
         </div>
         <div class="topbar-right">
-          <span class="online-dot"></span> Ready to practise
+          <span class="online-dot"></span>
+          Ready to practise
           <div class="top-avatar" id="top-avatar">S</div>
         </div>
       </header>
@@ -81,36 +92,39 @@
           </div>
           <div class="welcome-illustration" aria-hidden="true">
             <span class="spark">✦</span>
-            <div class="idea-card"><span>💡</span><i></i><i></i><i></i></div>
+            <div class="idea-card"><span>✧</span><i></i><i></i><i></i></div>
           </div>
         </div>
 
         <div class="stats-grid">
           <article class="stat-card">
-            <div class="stat-icon purple">▤</div>
+            <div class="stat-icon purple">✓</div>
             <div><span class="stat-label">Papers completed</span><strong id="stat-papers">0</strong></div>
           </article>
           <article class="stat-card">
-            <div class="stat-icon blue">◎</div>
+            <div class="stat-icon blue">✎</div>
             <div><span class="stat-label">Questions answered</span><strong id="stat-questions">0</strong></div>
           </article>
           <article class="stat-card">
-            <div class="stat-icon green">↗</div>
-            <div><span class="stat-label">Overall accuracy</span><strong id="stat-accuracy">—</strong></div>
+            <div class="stat-icon green">%</div>
+            <div><span class="stat-label">Overall accuracy</span><strong id="stat-accuracy">-</strong></div>
           </article>
         </div>
 
         <div class="section-heading">
-          <div><p class="eyebrow">CHOOSE YOUR CHALLENGE</p><h2>Competition practice</h2></div>
+          <div>
+            <p class="eyebrow">CHOOSE YOUR CHALLENGE</p>
+            <h2>Competition practice</h2>
+          </div>
           <button class="text-button" data-go="papers">See all papers →</button>
         </div>
 
         <div class="competition-grid">
           <article class="competition-card">
-            <span class="pill pill-violet">LOGIC & COMPUTATIONAL THINKING</span>
+            <span class="pill pill-violet">LOGIC &amp; COMPUTATIONAL THINKING</span>
             <div class="comp-icon bebras-icon">B</div>
             <h3>Bebras</h3>
-            <p>Explore patterns, logic, and clever problem solving.</p>
+            <p>Explore patterns, logic, and clever problem solving with practice questions.</p>
             <div class="card-footer">
               <span>6 practice papers</span>
               <button class="button button-dark" data-filter="bebras">Start practising →</button>
@@ -121,7 +135,7 @@
             <span class="pill pill-orange">INFORMATICS OLYMPIAD</span>
             <div class="comp-icon ijio-icon">I</div>
             <h3>IJIO</h3>
-            <p>Build confidence with informatics and algorithmic thinking.</p>
+            <p>Build confidence with informatics and algorithmic thinking challenges.</p>
             <div class="card-footer">
               <span>6 practice papers</span>
               <button class="button button-dark" data-filter="ijio">Start practising →</button>
@@ -129,13 +143,16 @@
           </article>
         </div>
 
-        <div class="records-panel">
-          <div class="section-heading">
-            <div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recent practice</h2></div>
+        <section class="records-panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
+              <h2>Recent practice</h2>
+            </div>
             <button class="text-button" data-go="records">View progress →</button>
           </div>
-          <div id="recent-list"></div>
-        </div>
+          <div id="recent-list" class="recent-list"></div>
+        </section>
       </section>
 
       <section id="view-papers" class="view" hidden>
@@ -144,10 +161,11 @@
           <h1>Practice papers</h1>
           <p class="muted">Choose a competition and a paper to begin.</p>
         </div>
+
         <div class="filter-row">
-          <button class="filter-button selected" data-paper-filter="all">All papers (12)</button>
-          <button class="filter-button" data-paper-filter="bebras">Bebras (6)</button>
-          <button class="filter-button" data-paper-filter="ijio">IJIO (6)</button>
+          <button class="filter-button selected" data-paper-filter="all">All papers <span>12</span></button>
+          <button class="filter-button" data-paper-filter="bebras">Bebras <span>6</span></button>
+          <button class="filter-button" data-paper-filter="ijio">IJIO <span>6</span></button>
         </div>
         <div id="paper-grid" class="paper-grid"></div>
       </section>
@@ -155,26 +173,32 @@
       <section id="view-quiz" class="view" hidden>
         <div class="quiz-topline">
           <button id="back-to-papers" class="back-button">← All papers</button>
-          <span class="pill pill-violet" id="quiz-competition">BEBRAS</span>
+          <span id="quiz-competition" class="pill pill-violet">BEBRAS</span>
         </div>
+
         <div class="quiz-layout">
           <article class="quiz-card">
             <div class="quiz-meta">
-              <span id="quiz-paper-name"></span>
-              <span id="quiz-progress-label"></span>
+              <span id="quiz-paper-name">Paper 1</span>
+              <span id="quiz-progress-label">Question 1 of 1</span>
             </div>
-            <div class="progress-track"><div id="quiz-progress-bar"></div></div>
+            <div class="progress-track">
+              <div id="quiz-progress-bar" class="progress-value"></div>
+            </div>
             <div id="quiz-body"></div>
             <div id="feedback" class="feedback" hidden></div>
             <div class="quiz-actions">
-              <span id="selection-hint" class="muted">Select one answer to continue.</span>
+              <span id="selection-hint" class="muted small-text">Select one answer to continue.</span>
               <button id="submit-answer" class="button button-dark">Submit answer →</button>
             </div>
           </article>
+
           <aside class="quiz-side-note">
+            <div class="note-icon">?</div>
             <h3>Think it through</h3>
             <p>Read each question carefully. Review the explanation after submitting.</p>
-            <p class="muted">Your progress is saved automatically.</p>
+            <div class="note-divider"></div>
+            <span class="muted small-text">Your progress is saved automatically.</span>
           </aside>
         </div>
       </section>
@@ -183,22 +207,44 @@
         <div class="page-heading">
           <p class="eyebrow">YOUR LEARNING JOURNEY</p>
           <h1>My progress</h1>
-          <p class="muted">A record of your practice on this device.</p>
+          <p class="muted">Your practice records are saved to the class Sheet.</p>
         </div>
-        <div class="stats-grid">
-          <article class="stat-card"><div><span class="stat-label">Papers completed</span><strong id="records-papers">0</strong></div></article>
-          <article class="stat-card"><div><span class="stat-label">Questions answered</span><strong id="records-questions">0</strong></div></article>
-          <article class="stat-card"><div><span class="stat-label">Overall accuracy</span><strong id="records-accuracy">—</strong></div></article>
+
+        <div class="stats-grid records-stats">
+          <article class="stat-card">
+            <div class="stat-icon purple">✓</div>
+            <div><span class="stat-label">Papers completed</span><strong id="records-papers">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon blue">✎</div>
+            <div><span class="stat-label">Questions answered</span><strong id="records-questions">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon green">%</div>
+            <div><span class="stat-label">Overall accuracy</span><strong id="records-accuracy">-</strong></div>
+          </article>
         </div>
-        <div class="records-panel">
-          <div class="section-heading">
-            <h2>Completed practice</h2>
-            <button id="clear-records" class="text-button danger-text">Clear my history</button>
+
+        <section class="records-panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">PAPER HISTORY</p>
+              <h2>Completed practice</h2>
+            </div>
+            <span class="muted small-text">Saved to class records</span>
           </div>
-          <div id="records-list"></div>
-        </div>
+          <div id="records-list" class="records-list"></div>
+        </section>
       </section>
     </main>
   </div>
+
+  <iframe
+    id="backend-bridge"
+    src="https://script.google.com/a/macros/tta.sg/s/AKfycbxLZF744r8ioL11FADslINX0aazHd1dzQMtrnt0FlKlR70-Gzw0k3LTFsGuXbpCaItd/exec"
+    title="Practice Lab data connection"
+    aria-hidden="true"
+    tabindex="-1">
+  </iframe>
 </body>
 </html>
