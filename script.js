@@ -139,12 +139,27 @@ window.addEventListener("message", event => {
   pending.resolve(message.result);
 });
 
-bridgeFrame.addEventListener("load", () => {
+function pingBridge() {
   bridgeFrame.contentWindow.postMessage(
     { type: "practiceLabPing" },
     "*"
   );
-});
+}
+
+bridgeFrame.addEventListener("load", pingBridge);
+
+let pingAttempts = 0;
+const pingTimer = setInterval(() => {
+  if (bridgeReady || pingAttempts >= 30) {
+    clearInterval(pingTimer);
+    return;
+  }
+
+  pingAttempts++;
+  pingBridge();
+}, 500);
+
+pingBridge();
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
