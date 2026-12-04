@@ -131,6 +131,13 @@ window.addEventListener("message", event => {
     return;
   }
 
+bridgeFrame.addEventListener("load", () => {
+  bridgeFrame.contentWindow.postMessage(
+    { type: "practiceLabPing" },
+    "*"
+  );
+});
+
   const pending = pendingRequests.get(message.requestId);
   if (!pending) return;
 
