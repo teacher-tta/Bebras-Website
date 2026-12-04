@@ -131,19 +131,19 @@ window.addEventListener("message", event => {
     return;
   }
 
-bridgeFrame.addEventListener("load", () => {
-  bridgeFrame.contentWindow.postMessage(
-    { type: "practiceLabPing" },
-    "*"
-  );
-});
-
   const pending = pendingRequests.get(message.requestId);
   if (!pending) return;
 
   clearTimeout(pending.timeoutId);
   pendingRequests.delete(message.requestId);
   pending.resolve(message.result);
+});
+
+bridgeFrame.addEventListener("load", () => {
+  bridgeFrame.contentWindow.postMessage(
+    { type: "practiceLabPing" },
+    "*"
+  );
 });
 
 function escapeHtml(value) {
